@@ -7,14 +7,15 @@ Register, upload pictures with the place they were taken, and see everyone's pic
 - Your own pictures page, with edit and delete (you can only touch your own).
 - A global map of every picture, filterable by user.
 - Maps are [Leaflet](https://leafletjs.com/) with [OpenStreetMap](https://www.openstreetmap.org/) tiles: no API
-  key or account. Leaflet is vendored in `static/vendor/leaflet` (version 1.9.4, BSD-2-Clause).
+  key or account. Leaflet comes from npm (`package.json`).
 
-Django 6.1, Pillow, SQLite, uploads on local disk. Python 3.12 or newer.
+Django 6.1, Pillow, SQLite, uploads on local disk. Python 3.12 or newer, and npm for Leaflet.
 
 ## Run it locally
 
 ```
 uv sync
+npm ci
 export DJANGO_DEBUG=1
 uv run python manage.py migrate
 uv run python manage.py createsuperuser   # optional, for /admin/
@@ -37,7 +38,7 @@ All from environment variables; nothing secret is in the repo.
 | `MAX_UPLOAD_MB` | `10` | Largest picture. |
 | `DJANGO_SSL_REDIRECT` | `1` | Redirect to HTTPS outside debug mode. |
 
-Production: `uv run python manage.py collectstatic`, run behind a TLS-terminating proxy that sets
+Production: `npm ci`, `uv run python manage.py collectstatic`, run behind a TLS-terminating proxy that sets
 `X-Forwarded-Proto`, serve `/static/` (from `staticfiles/`) and `/media/` from the web server, and run
 `uv run python manage.py check --deploy`.
 
@@ -48,8 +49,8 @@ uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
-Dependabot opens PRs only for security fixes and GitHub Actions; they merge themselves once the `check`
-status passes.
+Dependabot opens PRs for new versions once they are 14 days old, and for security fixes at once; they merge
+themselves once the `check` status passes.
 
 ## History
 
